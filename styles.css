@@ -81,6 +81,7 @@ h4 { font-size: 14px; font-weight: 550; }
 .tags span:not(:last-child)::after { content: ","; }
 .entry-footer .inline-link { flex-shrink: 0; }
 #speed-reducer { scroll-margin-top: 12px; }
+#speed-reducer .entry-footer { flex-wrap: wrap; gap: 4px 15px; }
 .project-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 .project-media figure { margin: 0; }
 .project-media img, .project-media video {

@@ -152,8 +152,9 @@ def build(lang, root):
             out.append(p(labels[0].text(lang), "small"))
         for item in node.all("li"):
             out.append(p("- " + item.text(lang), "bullet"))
-        for link in node.all("a", "inline-link"):
-            out.append(p(link.inline(lang), "small", raw=True))
+        links = [link.inline(lang) for link in node.all("a", "inline-link")]
+        if links:
+            out.append(p(" · ".join(links), "small", raw=True))
         out.append(Spacer(1, 4))
         return out
 

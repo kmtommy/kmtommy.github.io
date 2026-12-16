@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://kmtommy.github.io/">
   <link rel="canonical" href="https://kmtommy.github.io/">
   <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3">
-  <script src="./script.js?v=15" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./script.js?v=16" defer></script>
   <title>정경민 | Robotics & Control</title>
 </head>
 <body>
@@ -108,9 +108,12 @@
               <li data-i18n="project.reducer.layout">직선 배치와 70° 삼각 배치를 비교해, 동일한 기어 기준으로 정면 투영 폭을 약 38% 줄인 삼각 배치를 채택했습니다.</li>
               <li data-i18n="project.reducer.drive">정·역회전을 고려해 7 kW 전달을 목표로 설계했습니다. 계산상 입력 2,000 rpm에서 출력은 약 679 rpm이며, 출력/입력 회전수 비는 0.33944입니다.</li>
               <li data-i18n="project.reducer.validation">SOLIDWORKS로 조립체를 모델링하고, ANSYS로 정·역회전 하중에서 축과 하우징의 응력·변위를 검토했습니다. 조립 구조를 확인할 수 있도록 3D 프린팅 시제품을 제작했습니다.</li>
-              <li data-i18n="project.reducer.calculator">기어·축·베어링·하우징의 설계값을 단계별로 검토하는 HTML 계산기를 만들었습니다.</li>
+              <li data-i18n="project.reducer.calculator">HTML 계산기로 기어 제원, 축 강도·처짐, 베어링 수명, 하우징·볼트 설계를 단계별로 검토할 수 있습니다.</li>
             </ul>
-            <div class="tags"><span>SOLIDWORKS</span><span>ANSYS Mechanical</span><span data-i18n="project.reducer.printing">3D 프린팅</span></div>
+            <div class="entry-footer">
+              <div class="tags"><span>SOLIDWORKS</span><span>ANSYS Mechanical</span><span data-i18n="project.reducer.printing">3D 프린팅</span></div>
+              <a class="inline-link" href="https://github.com/kmtommy/speed-reducer-2026_22"><span data-i18n="project.reducer.repository">설계 계산기 저장소 (GitHub)</span> <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="project-media">
               <figure>
                 <a href="./assets/projects/speed-reducer/assembly.webp" aria-labelledby="reducer-assembly-caption">
