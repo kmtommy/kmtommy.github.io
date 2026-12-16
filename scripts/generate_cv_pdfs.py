@@ -121,7 +121,7 @@ def build(lang, root):
         "body": ParagraphStyle("body", fontSize=9.2, leading=13.5, spaceAfter=4, **base),
         "small": ParagraphStyle("small", fontSize=8, leading=11.5, spaceAfter=3, **base),
         "title": ParagraphStyle("title", fontSize=23, leading=29, spaceAfter=4, **base),
-        "section": ParagraphStyle("section", fontSize=12.4, leading=17, spaceBefore=11, spaceAfter=6, keepWithNext=True, **base),
+        "section": ParagraphStyle("section", fontSize=12.4, leading=17, spaceBefore=8, spaceAfter=5, keepWithNext=True, **base),
         "entry": ParagraphStyle("entry", fontSize=10, leading=14, spaceAfter=4, keepWithNext=True, **base),
         "bullet": ParagraphStyle("bullet", fontSize=9, leading=12.5, leftIndent=9, firstLineIndent=-7, spaceAfter=2, **base),
         "award": ParagraphStyle("award", fontSize=8, leading=10.5, spaceAfter=1.5, **base),

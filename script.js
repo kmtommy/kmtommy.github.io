@@ -51,6 +51,7 @@ const english = {
   "project.reducer.layout": "Cut projected gear width by about 38% with a 70° triangular shaft layout versus an inline layout.",
   "project.reducer.drive": "Targeted 7 kW in both directions, with a calculated 679 rpm output at 2,000 rpm input (0.33944 ratio).",
   "project.reducer.validation": "Modeled the assembly in SOLIDWORKS, checked shaft and housing loads in ANSYS, and 3D-printed a prototype.",
+  "project.reducer.calculator": "Built an HTML calculator for preliminary gear, shaft, bearing, and housing sizing.",
   "project.reducer.printing": "3D printing",
   "project.reducer.assembly": "Final R07 assembly, isometric view",
   "project.reducer.motion": "CAD exploded assembly animation (MP4)",
