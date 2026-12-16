@@ -147,7 +147,7 @@ def build(lang, root):
         subtitles = node.all(cls="entry-subtitle")
         labels = node.all(cls="small-label")
         if subtitles:
-            out.append(p(subtitles[0].text(lang), "small"))
+            out.extend(p(subtitle.text(lang), "small") for subtitle in subtitles)
         elif labels:
             out.append(p(labels[0].text(lang), "small"))
         for item in node.all("li"):
