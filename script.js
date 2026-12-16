@@ -55,6 +55,7 @@ const english = {
   "project.reducer.printing": "3D printing",
   "project.reducer.assembly": "Final assembly, isometric view",
   "project.reducer.motion": "CAD exploded assembly animation (MP4)",
+  "project.reducer.rotation": "CAD gear rotation (1× speed)",
   "project.hack.label": "2026 PHYSICAL AI HACKATHON",
   "project.hack.title": "Robotic arm dataset collection and imitation learning",
   "project.hack.1": "Collected a dataset for robotic arm learning.",
