@@ -18,7 +18,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
-    HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate,
+    HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate,
     Spacer, Table, TableStyle,
 )
 
@@ -26,7 +26,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "cv"
 COPY = json.loads(re.search(
-    r"const english = (\{.*?\n\});", (ROOT / "script.js").read_text(), re.S
+    r"const english = (\{.*?\n\});", (ROOT / "script.js").read_text(encoding="utf-8"), re.S
 ).group(1))
 
 
@@ -67,6 +67,8 @@ class Node:
             return f"<b>{value}</b>"
         if self.tag == "a":
             url = self.attrs.get("href", "")
+            if url.startswith("./"):
+                url = "https://kmtommy.github.io/" + url[2:]
             if url.startswith(("https://", "mailto:")):
                 return f'<link href="{escape(url, quote=True)}" color="#333333">{value}</link>'
         return value.strip()
@@ -119,9 +121,9 @@ def build(lang, root):
         "body": ParagraphStyle("body", fontSize=9.2, leading=13.5, spaceAfter=4, **base),
         "small": ParagraphStyle("small", fontSize=8, leading=11.5, spaceAfter=3, **base),
         "title": ParagraphStyle("title", fontSize=23, leading=29, spaceAfter=4, **base),
-        "section": ParagraphStyle("section", fontSize=12.4, leading=17, spaceBefore=13, spaceAfter=7, keepWithNext=True, **base),
+        "section": ParagraphStyle("section", fontSize=12.4, leading=17, spaceBefore=11, spaceAfter=6, keepWithNext=True, **base),
         "entry": ParagraphStyle("entry", fontSize=10, leading=14, spaceAfter=4, keepWithNext=True, **base),
-        "bullet": ParagraphStyle("bullet", fontSize=9, leading=13, leftIndent=9, firstLineIndent=-7, spaceAfter=3, **base),
+        "bullet": ParagraphStyle("bullet", fontSize=9, leading=12.5, leftIndent=9, firstLineIndent=-7, spaceAfter=2, **base),
         "award": ParagraphStyle("award", fontSize=8, leading=10.5, spaceAfter=1.5, **base),
     }
 
@@ -152,7 +154,7 @@ def build(lang, root):
             out.append(p("- " + item.text(lang), "bullet"))
         for link in node.all("a", "inline-link"):
             out.append(p(link.inline(lang), "small", raw=True))
-        out.append(Spacer(1, 6))
+        out.append(Spacer(1, 4))
         return out
 
     name = text("name")
@@ -177,11 +179,8 @@ def build(lang, root):
 
     projects = root.first(id="projects").all("article", "project-entry")
     story.extend(section("nav.projects"))
-    story.extend(project(projects[0]))
-    story.append(PageBreak())
-    story.extend(section("nav.projects"))
-    for entry in projects[1:]:
-        story.extend(project(entry))
+    for entry in projects:
+        story.append(KeepTogether(project(entry)))
 
     story.extend(section("nav.awards"))
     for entry in root.first(id="awards").all(cls="award-entry"):
@@ -198,7 +197,7 @@ def build(lang, root):
         link_text = text("award.certificate") if "certificate" in href or "attachments" in href or "Jeju" in href else ("Source" if lang == "en" else "수상 기록")
         cells = [p(entry.first("time").text(lang), "small"), content, p(f'<link href="{escape(href, quote=True)}">{escape(link_text)}</link>', "small", raw=True)]
         row = Table([cells], colWidths=[68, 365, 66])
-        row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 5), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+        row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 5), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
         story.append(KeepTogether([row]))
 
     story.extend(section("nav.activities"))
@@ -224,7 +223,7 @@ def build(lang, root):
         canvas.restoreState()
 
     output = OUTPUT / f"Gyeongmin_Jung_CV_{lang.upper()}.pdf"
-    document = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=42, rightMargin=42, topMargin=36, bottomMargin=43, title=f"Gyeongmin Jung - CV ({lang.upper()})", author="Gyeongmin Jung", pageCompression=1)
+    document = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=42, rightMargin=42, topMargin=32, bottomMargin=38, title=f"Gyeongmin Jung - CV ({lang.upper()})", author="Gyeongmin Jung", pageCompression=1)
     document.build(story, onFirstPage=footer, onLaterPages=footer)
     print(output)
 
@@ -232,7 +231,7 @@ def build(lang, root):
 if __name__ == "__main__":
     register_font()
     parser = Parser()
-    parser.feed((ROOT / "index.html").read_text())
+    parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for language in ("ko", "en"):
         build(language, parser.root)

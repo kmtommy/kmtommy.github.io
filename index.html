@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://kmtommy.github.io/">
   <link rel="canonical" href="https://kmtommy.github.io/">
   <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./script.js?v=13" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./script.js?v=14" defer></script>
   <title>정경민 | Robotics & Control</title>
 </head>
 <body>
@@ -98,6 +98,32 @@
               <li data-i18n="project.stier.4">2026 제9회 국민대학교 자율주행 경진대회용 ROS2 소프트웨어를 개발하고 시뮬레이션 환경에서 검증했습니다. 객체지향 설계를 적용한 State Manager 및 RRT 경로 생성 알고리즘을 구현했습니다.</li>
             </ul>
             <div class="entry-footer"><div class="tags"><span>ROS1 / ROS2</span><span>Hybrid A*</span><span>RRT</span><span>State Manager</span></div><a class="inline-link" href="https://github.com/Team-Stier"><span data-i18n="project.stier.repositories">Team Stier 저장소</span> ↗</a></div>
+          </article>
+          <article class="project-entry" id="speed-reducer" aria-labelledby="speed-reducer-title">
+            <div class="entry-heading">
+              <div><span class="small-label" data-i18n="project.reducer.label">기계요소설계 · 팀 프로젝트</span><h3 id="speed-reducer-title" data-i18n="project.reducer.title">2단 헬리컬 감속기 설계</h3></div>
+              <p class="date" data-i18n="project.reducer.date">2026.10–12</p>
+            </div>
+            <ul class="detail-list">
+              <li data-i18n="project.reducer.layout">직선 배치와 70° 삼각 배치를 비교해, 동일한 기어 기준으로 정면 투영 폭을 약 38% 줄인 삼각 배치를 채택했습니다.</li>
+              <li data-i18n="project.reducer.drive">정·역회전을 고려해 7 kW 전달을 목표로 설계했습니다. 계산상 입력 2,000 rpm에서 출력은 약 679 rpm이며, 출력/입력 회전수 비는 0.33944입니다.</li>
+              <li data-i18n="project.reducer.validation">SOLIDWORKS로 조립체를 모델링하고, ANSYS로 정·역회전 하중에서 축과 하우징의 응력·변위를 검토했습니다. 조립 구조를 확인할 수 있도록 3D 프린팅 시제품을 제작했습니다.</li>
+            </ul>
+            <div class="tags"><span>SOLIDWORKS</span><span>ANSYS Mechanical</span><span data-i18n="project.reducer.printing">3D 프린팅</span></div>
+            <div class="project-media">
+              <figure>
+                <a href="./assets/projects/speed-reducer/assembly.webp" aria-labelledby="reducer-assembly-caption">
+                  <img src="./assets/projects/speed-reducer/assembly.webp" width="880" height="660" loading="lazy" decoding="async" alt="">
+                </a>
+                <figcaption id="reducer-assembly-caption" data-i18n="project.reducer.assembly">최종 R07 어셈블리 등각도</figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" poster="./assets/projects/speed-reducer/exploded.webp" aria-labelledby="reducer-motion-caption">
+                  <source src="./assets/projects/speed-reducer/exploded.mp4" type="video/mp4">
+                </video>
+                <figcaption id="reducer-motion-caption"><a class="inline-link" href="./assets/projects/speed-reducer/exploded.mp4" data-i18n="project.reducer.motion">CAD 분해 애니메이션 (MP4)</a></figcaption>
+              </figure>
+            </div>
           </article>
           <article class="project-entry">
             <div class="entry-heading"><div><span class="small-label" data-i18n="project.hack.label">2026 PHYSICAL AI 해커톤</span><h3 data-i18n="project.hack.title">로봇 팔 데이터셋 수집 및 모방학습</h3></div><p class="date">2026.02</p></div>
