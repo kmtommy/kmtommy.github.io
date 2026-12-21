@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://kmtommy.github.io/">
   <link rel="canonical" href="https://kmtommy.github.io/">
   <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script src="./script.js?v=22" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./script.js?v=23" defer></script>
   <title>정경민 | Robotics & Control</title>
 </head>
 <body>
@@ -188,11 +188,25 @@
           <article class="project-entry">
             <div class="entry-heading"><div><span class="small-label" data-i18n="project.gimbal.label">전공 수업 프로젝트 · 진동 및 절연 시스템</span><h3 data-i18n="project.gimbal.title">2자유도 진동 절연 시스템 설계 및 해석</h3></div><p class="date" data-i18n="project.gimbal.date">2026.05–06</p></div>
             <ul class="detail-list">
-              <li data-i18n="project.gimbal.1">2자유도 진동 절연 시스템을 설계하고, 강성·감쇠 파라미터 선정 및 고유값 기반 모드 해석을 수행했습니다.</li>
-              <li data-i18n="project.gimbal.2">Python 수치 시뮬레이션으로 시간 응답, 전달률 및 비선형 과도 응답을 분석하여 시스템 성능을 검증했습니다.</li>
-              <li data-i18n="project.gimbal.3">보유 장비인 DJI Phantom 4의 카메라 짐벌을 설계·해석의 적용 사례로 활용했습니다.</li>
+              <li data-i18n="project.gimbal.1">모의 충격 응답 데이터에서 고유진동수와 감쇠비를 식별하고(R² = 0.993), 강성과 감쇠를 최적화해 식별한 초기 모델보다 100 Hz 전달률을 43.9% 낮췄습니다.</li>
+              <li data-i18n="project.gimbal.2">드론 본체와 카메라 짐벌을 2자유도 모델로 확장해 모드 해석을 수행했습니다. 해석 결과 100 Hz(6,000 rpm)에서 짐벌의 진폭은 본체의 2.4%입니다.</li>
+              <li data-i18n="project.gimbal.3">Python으로 시간 응답과 비선형 과도 응답을 시뮬레이션했으며, 보유 장비인 DJI Phantom 4의 카메라 짐벌을 적용 사례로 활용했습니다.</li>
             </ul>
             <div class="tags"><span>Mechanical design</span><span>Python</span><span>Modal analysis</span></div>
+            <div class="project-media project-media-pair">
+              <figure>
+                <a href="./assets/projects/vibration-isolation/frequency-response.png" aria-labelledby="gimbal-response-caption">
+                  <img src="./assets/projects/vibration-isolation/frequency-response.png" width="1400" height="1050" loading="lazy" decoding="async" alt="">
+                </a>
+                <figcaption id="gimbal-response-caption" data-i18n="project.gimbal.response">드론 본체와 짐벌의 주파수 응답</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/projects/vibration-isolation/parameter-identification.png" aria-labelledby="gimbal-identification-caption">
+                  <img src="./assets/projects/vibration-isolation/parameter-identification.png" width="1400" height="1050" loading="lazy" decoding="async" alt="">
+                </a>
+                <figcaption id="gimbal-identification-caption" data-i18n="project.gimbal.identification">모의 충격 응답과 식별한 모델</figcaption>
+              </figure>
+            </div>
           </article>
           <article class="project-entry">
             <div class="entry-heading"><div><span class="small-label" data-i18n="project.hack.label">2026 PHYSICAL AI 해커톤</span><h3 data-i18n="project.hack.title">로봇 팔 데이터셋 수집 및 모방학습</h3></div><p class="date" data-i18n="project.hack.date">2026.02.07–08</p></div>
