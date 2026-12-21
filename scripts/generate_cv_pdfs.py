@@ -170,7 +170,13 @@ def build(lang, root):
 
     story.extend(section("nav.research"))
     story.extend(header("HSIR Lab.", text("research.date")))
-    story.extend([p(text("research.role"), "small"), p(text("research.advisor"), "small"), p(text("research.haptic") + " - " + text("status.ongoing"), "entry"), p(text("research.haptic.body"))])
+    story.extend([
+        p(text("research.role"), "small"),
+        p(text("research.advisor"), "small"),
+        p(text("research.haptic") + " - " + text("research.haptic.status"), "entry"),
+        p("- " + text("research.haptic.design"), "bullet"),
+        p("- " + text("research.haptic.control"), "bullet"),
+    ])
 
     publication = root.first(id="publications")
     story.extend(section("nav.publications"))
