@@ -35,6 +35,11 @@ const english = {
   "publication.role": "Co-author · Second author",
   "publication.award": "Awarded the Outstanding Paper Award",
   "publication.source": "Paper details",
+  "publication.hardware.title": "Neck-worn haptic device design",
+  "publication.hardware.description": "I designed the frame and motor housings for the neck-worn haptic device used in this study. Each housing contains an eccentric rotating mass (ERM) vibration motor and fits into a mounting opening in the frame.",
+  "publication.hardware.frame": "Neck-worn frame with mounting openings",
+  "publication.hardware.housing": "Housing for the vibration motor",
+  "publication.hardware.assembly": "Device assembly with housings installed",
   "publication.record": "Award record",
   "award.paper.title": "Outstanding Paper Award",
   "project.stier.title": "Autonomous driving systems",
@@ -153,8 +158,8 @@ function getInitialLanguage() {
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved === "ko" || saved === "en") return saved;
-  } catch { /* Default to Korean if storage is unavailable. */ }
-  return "ko";
+  } catch { /* Default to English if storage is unavailable. */ }
+  return "en";
 }
 
 for (const button of languageButtons) {
